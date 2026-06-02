@@ -1,0 +1,85 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Point de rosée</title>
+
+  <link rel="manifest" href="manifest.json">
+
+  <style>
+    body {
+      font-family: Arial;
+      margin: 20px;
+      background: #f4f4f4;
+    }
+    .box {
+      background: white;
+      padding: 20px;
+      border-radius: 10px;
+      max-width: 400px;
+    }
+    input {
+      width: 100%;
+      padding: 10px;
+      margin: 10px 0;
+      font-size: 16px;
+    }
+    button {
+      width: 100%;
+      padding: 10px;
+      background: #007bff;
+      color: white;
+      border: none;
+      font-size: 16px;
+    }
+    .result {
+      margin-top: 15px;
+      font-size: 18px;
+      font-weight: bold;
+    }
+  </style>
+</head>
+
+<body>
+
+<div class="box">
+  <h2>Point de rosée</h2>
+
+  <label>Température (°C)</label>
+  <input id="temp" type="number">
+
+  <label>Humidité (%)</label>
+  <input id="hum" type="number">
+
+  <button onclick="calc()">Calculer</button>
+
+  <div class="result" id="result"></div>
+</div>
+
+<script>
+function calc() {
+  let T = parseFloat(document.getElementById("temp").value);
+  let RH = parseFloat(document.getElementById("hum").value);
+
+  if (isNaN(T) || isNaN(RH)) return;
+
+  // Formule Magnus (approximative)
+  const a = 17.62;
+  const b = 243.12;
+
+  let gamma = (a * T / (b + T)) + Math.log(RH / 100);
+  let Td = (b * gamma) / (a - gamma);
+
+  document.getElementById("result").innerHTML =
+    "Point de rosée : " + Td.toFixed(1) + " °C";
+}
+
+// service worker
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('sw.js');
+}
+</script>
+
+</body>
+</html>
